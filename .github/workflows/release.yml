@@ -5,6 +5,10 @@ name: Release
 on:
   push:
     branches: [main]
+    # Inkwell for iOS is built on its own (ios.yml), not released from here.
+    paths-ignore:
+      - "apple/**"
+      - ".github/workflows/ios.yml"
   workflow_dispatch:
 
 # Only the job that publishes may write to the repository.
