@@ -1,0 +1,33 @@
+# Inkwell for iOS, built on GitHub's macOS runner (apple/build-ios.sh) and
+# kept as the run's download, not published: it's tried out before it's
+# released.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apple/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: sh apple/build-ios.sh dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inkwell-ios
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
